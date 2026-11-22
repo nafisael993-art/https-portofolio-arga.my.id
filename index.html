@@ -2,24 +2,17 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Arga SMK PGRI 1 SIDOARJO</title>
-    <meta name="description" content="Darma Putra Anugrah adalah siswa SMK PGRI 1 Sidoarjo Kelas XI Jurusan TPm 1. Lihat karya dan proyek Arga SMK PGRI 1 Sidoarjo.">
-    <!-- Favicon & Profile Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="shortcut icon" href="favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#080d0a">
-    <meta property="og:image" content="images/pp-dev.png">
+    <meta name="description" content="Arga.Dev - Layanan suntik sosial media, SMM Panel, dan nomor kosong (nokos) dari berbagai negara. Aman, terukur, online 24/7.">
+    <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cc-pre');setTimeout(function(){document.documentElement.classList.remove('cc-pre')},6000)</script>
+    <title>Portfolio - Arga Dev</title>
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -136,30 +129,9 @@
             to { transform: rotate(360deg); }
         }
 
-        /* 10 items = 36deg apart each */
-        .item-1  { transform: rotate(0deg)   translate(190px) rotate(0deg); }
-        .item-2  { transform: rotate(36deg)  translate(190px) rotate(-36deg); }
-        .item-3  { transform: rotate(72deg)  translate(190px) rotate(-72deg); }
-        .item-4  { transform: rotate(108deg) translate(190px) rotate(-108deg); }
-        .item-5  { transform: rotate(144deg) translate(190px) rotate(-144deg); }
-        .item-6  { transform: rotate(180deg) translate(190px) rotate(-180deg); }
-        .item-7  { transform: rotate(216deg) translate(190px) rotate(-216deg); }
-        .item-8  { transform: rotate(252deg) translate(190px) rotate(-252deg); }
-        .item-9  { transform: rotate(288deg) translate(190px) rotate(-288deg); }
-        .item-10 { transform: rotate(324deg) translate(190px) rotate(-324deg); }
-
-        @media (max-width: 640px) {
-            .item-1  { transform: rotate(0deg)   translate(130px) rotate(0deg); }
-            .item-2  { transform: rotate(36deg)  translate(130px) rotate(-36deg); }
-            .item-3  { transform: rotate(72deg)  translate(130px) rotate(-72deg); }
-            .item-4  { transform: rotate(108deg) translate(130px) rotate(-108deg); }
-            .item-5  { transform: rotate(144deg) translate(130px) rotate(-144deg); }
-            .item-6  { transform: rotate(180deg) translate(130px) rotate(-180deg); }
-            .item-7  { transform: rotate(216deg) translate(130px) rotate(-216deg); }
-            .item-8  { transform: rotate(252deg) translate(130px) rotate(-252deg); }
-            .item-9  { transform: rotate(288deg) translate(130px) rotate(-288deg); }
-            .item-10 { transform: rotate(324deg) translate(130px) rotate(-324deg); }
-        }
+        /* Orbit: ikon tepat di garis cincin (radius = setengah diameter cincin) */
+        .orbit-item { --r: 140px; transform: rotate(calc(var(--i) * 36deg)) translate(var(--r)) rotate(calc(var(--i) * -36deg)); }
+        @media (min-width: 640px) { .orbit-item { --r: 190px; } }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
@@ -176,6 +148,25 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #00ff88;
         }
+
+        /* ===== Penyempurnaan ===== */
+        html { scroll-padding-top: 5rem; }
+        :focus-visible { outline: 2px solid #00ff88; outline-offset: 3px; }
+        header.glass-card:hover { border-color: rgba(255,255,255,.05); box-shadow: none; }
+        @media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-item-inner { animation: none; } }
+
+        /* ===== Animasi kursor ===== */
+        html.cc-pre body { opacity: 0; }
+        .cc-h { opacity: 0 !important; }
+        .cc-hb { background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        .cc-hbt { border-top-color: transparent !important; background: transparent !important; }
+        .cc-t { transition: opacity .6s, background-color .6s, border-color .6s, box-shadow .6s !important; }
+        .cc-g { visibility: hidden; }
+        #cc-layer { position: absolute; left: 0; top: 0; width: 100%; height: 0; overflow: hidden; pointer-events: none; z-index: 9998; }
+        #cc-layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .cc-cur { position: absolute; left: 0; top: 0; transition: opacity .5s; will-change: transform; }
+        .cc-cur b { position: absolute; left: 16px; top: 17px; font: 700 10px/1 'Plus Jakarta Sans', sans-serif; color: #000; padding: 3px 7px; border-radius: 99px; white-space: nowrap; }
+        .cc-skip { position: fixed; right: 14px; bottom: 18px; z-index: 9999; padding: 8px 14px; border-radius: 99px; font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #00ff88; background: rgba(16,25,20,.92); border: 1px solid rgba(0,255,136,.4); }
     </style>
 </head>
 <body class="font-sans antialiased text-gray-200 selection:bg-neonGreen selection:text-black">
@@ -190,8 +181,8 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <!-- Logo / Name -->
             <a href="#home" class="flex items-center gap-2 group">
-                <div class="w-8 h-8 rounded-lg bg-neonGreen/10 border border-neonGreen/40 flex items-center justify-center font-bold text-neonGreen group-hover:scale-105 transition-transform overflow-hidden">
-                    <img src="favicon-32x32.png" alt="Arga" class="w-full h-full object-cover">
+                <div class="w-8 h-8 rounded-lg bg-neonGreen/10 border border-neonGreen/40 flex items-center justify-center font-bold text-neonGreen group-hover:scale-105 transition-transform">
+                    A
                 </div>
                 <span class="text-xl font-bold tracking-tight text-white group-hover:text-neonGreen transition-colors">
                     ARGA<span class="text-neonGreen">.DEV</span>
@@ -214,7 +205,7 @@
             </a>
 
             <!-- Mobile Menu Toggle Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-neonGreen focus:outline-none">
+            <button id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false" class="md:hidden text-gray-300 hover:text-neonGreen focus:outline-none">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
         </div>
@@ -308,7 +299,7 @@
                     <div class="orbit-ring w-[280px] h-[280px] sm:w-[380px] sm:h-[380px]">
                         
                         <!-- 1. CHAT GPT -->
-                        <div class="orbit-item item-1">
+                        <div class="orbit-item" style="--i:0">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/vx84qHTy/395e84ce15a9e724114b1c433111da83.jpg" alt="ChatGPT" class="w-full h-full object-cover rounded-full">
@@ -320,7 +311,7 @@
                         </div>
 
                         <!-- 2. GEMINI AI -->
-                        <div class="orbit-item item-2">
+                        <div class="orbit-item" style="--i:1">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/2G900X4/996e07524a74622538c2152977f2baa2.jpg" alt="Gemini AI" class="w-full h-full object-cover rounded-full">
@@ -332,7 +323,7 @@
                         </div>
 
                         <!-- 3. CLAUDE AI -->
-                        <div class="orbit-item item-3">
+                        <div class="orbit-item" style="--i:2">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/tpdBR877/21c61c65dded4058f909088da9757dbb.jpg" alt="Claude AI" class="w-full h-full object-cover rounded-full">
@@ -344,7 +335,7 @@
                         </div>
 
                         <!-- 4. GROK AI -->
-                        <div class="orbit-item item-4">
+                        <div class="orbit-item" style="--i:3">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/39Z57RFL/d9e9fba9d63e1ff45e15b91376aedbff.jpg" alt="Grok AI" class="w-full h-full object-cover rounded-full">
@@ -356,7 +347,7 @@
                         </div>
 
                         <!-- 5. DEEPSEEK -->
-                        <div class="orbit-item item-5">
+                        <div class="orbit-item" style="--i:4">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/0R1bNzdk/0ba0aec2594a7ed31a960b4ee8c8885b.jpg" alt="DeepSeek" class="w-full h-full object-cover rounded-full">
@@ -368,7 +359,7 @@
                         </div>
 
                         <!-- 6. QWEN AI -->
-                        <div class="orbit-item item-6">
+                        <div class="orbit-item" style="--i:5">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/nq6qvTqf/f888a98d153fdfc51765a68c64485948.jpg" alt="Qwen AI" class="w-full h-full object-cover rounded-full">
@@ -380,7 +371,7 @@
                         </div>
 
                         <!-- 7. COPILOT -->
-                        <div class="orbit-item item-7">
+                        <div class="orbit-item" style="--i:6">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/sdv9zTXb/48eed126cb46ba6eff2ba37542a6f929.jpg" alt="Copilot AI" class="w-full h-full object-cover rounded-full">
@@ -392,7 +383,7 @@
                         </div>
 
                         <!-- 8. PERPLEXITY -->
-                        <div class="orbit-item item-8">
+                        <div class="orbit-item" style="--i:7">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/tTXwvZqg/e431924be24c7afa9a166a1448abcd9d.jpg" alt="Perplexity AI" class="w-full h-full object-cover rounded-full">
@@ -404,7 +395,7 @@
                         </div>
 
                         <!-- 9. MISTRAL AI -->
-                        <div class="orbit-item item-9">
+                        <div class="orbit-item" style="--i:8">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/hFhn7v9P/5076404d7becdbbdcf6a67a715e1dd8d.jpg" alt="Mistral AI" class="w-full h-full object-cover rounded-full">
@@ -416,7 +407,7 @@
                         </div>
 
                         <!-- 10. GITHUB -->
-                        <div class="orbit-item item-10">
+                        <div class="orbit-item" style="--i:9">
                             <div class="orbit-item-inner relative group -translate-x-1/2 -translate-y-1/2">
                                 <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-darkCard border border-neonGreen/40 overflow-hidden shadow-lg hover:border-neonGreen hover:scale-125 hover:shadow-neonGreen/50 transition-all duration-300 p-0.5">
                                     <img src="https://i.ibb.co.com/k2QP43Gg/a71894b88e8ae7344ac04b8e60f0b2a6.jpg" alt="GitHub" class="w-full h-full object-cover rounded-full">
@@ -613,7 +604,7 @@
     </section>
 
     <!-- LAYANAN / PROJECTS SECTION -->
-    <section id="projects" class="py-24 px-6 relative z-10 border-t border-white/5 bg-darkBg/60">
+    <section id="projects" class="py-24 px-6 relative z-10 border-t border-white/5">
         <div class="max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <h2 class="text-xs font-bold text-neonGreen tracking-widest uppercase mb-2">Layanan Unggulan</h2>
@@ -676,7 +667,7 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 px-6 relative z-10 border-t border-white/5">
+    <section id="contact" class="py-24 px-6 relative z-10 border-t border-white/5 bg-darkBg/60">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-12">
                 <h2 class="text-xs font-bold text-neonGreen tracking-widest uppercase mb-2">Hubungi Saya</h2>
@@ -688,7 +679,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Nama Lengkap</label>
-                            <input type="text" id="nama" name="nama" required placeholder="Arga Putra" 
+                            <input type="text" id="nama" name="nama" required autocomplete="name" maxlength="80" placeholder="Arga Putra" 
                                    class="w-full bg-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-neonGreen transition-colors text-sm">
                         </div>
                         <div>
@@ -700,7 +691,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Pesan / Kebutuhan</label>
-                        <textarea id="pesan" name="pesan" rows="4" required placeholder="Tuliskan kebutuhan Anda" 
+                        <textarea id="pesan" name="pesan" rows="4" required maxlength="1000" placeholder="Tuliskan kebutuhan Anda" 
                                   class="w-full bg-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-neonGreen transition-colors text-sm resize-none"></textarea>
                     </div>
 
@@ -738,7 +729,10 @@
     <!-- JavaScript Interactions -->
     <script>
         // Mobile Menu Toggle
-        document.getElementById('mobile-menu-btn').addEventListener('click', ()=>{ document.getElementById('mobile-menu').classList.toggle('hidden'); });
+        const mb=document.getElementById('mobile-menu-btn'), mm=document.getElementById('mobile-menu');
+        mb.addEventListener('click',()=>{ const h=mm.classList.toggle('hidden'); mb.setAttribute('aria-expanded',String(!h)); });
+        mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ mm.classList.add('hidden'); mb.setAttribute('aria-expanded','false'); }));
+        document.querySelectorAll('.orbit-item img').forEach(i=>{ i.decoding='async'; i.onerror=()=>{ i.onerror=null; i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#101914"/><text x="20" y="26" font-size="18" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#00ff88">'+i.alt[0]+'</text></svg>'); }; });
 
         // Contact form -> kirim otomatis via AJAX FormSubmit (tanpa buka aplikasi apapun)
         const form = document.getElementById('contactForm');
@@ -758,7 +752,7 @@
                 nama: document.getElementById('nama').value,
                 kontak: document.getElementById('kontak').value,
                 pesan: document.getElementById('pesan').value,
-                _captcha: "false",
+                _captcha: "false", _honey: "",
                 _subject: "Pesan Baru ARGA.DEV dari " + document.getElementById('nama').value
             };
 
@@ -788,6 +782,118 @@
                 btn.disabled=false;
             }
         });
+    </script>
+
+    <!-- Animasi: sekelompok kursor menggambar, mengetik, dan menarik garis sampai halaman utuh -->
+    <script>
+    (()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const $=(q,r=document)=>[...r.querySelectorAll(q)],NS='http://www.w3.org/2000/svg';
+    let dead=false,camOn=true,chain=Promise.resolve(),pending=0;
+    const sleep=ms=>new Promise(r=>setTimeout(()=>!dead&&r(),ms));
+    const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const tween=(d,f)=>new Promise(r=>{const t0=performance.now();const k=n=>{if(dead)return;const p=Math.min(1,(n-t0)/d);f(p);p<1?requestAnimationFrame(k):r()};k(t0)});
+    const R=e=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
+    const vis=e=>e.getClientRects().length>0;
+    const mk=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n};
+    const rm=e=>{e.classList.add('cc-t');e.classList.remove('cc-h','cc-hb','cc-hbt');setTimeout(()=>e.classList.remove('cc-t'),700)};
+    const blk=e=>e.preventDefault();
+    let layer,svg,O,skipB,io,grid,sun,H;
+
+    function put(o,x,y){o.x=x;o.y=y;o.e.style.transform=`translate(${x}px,${y}px)`}
+    async function fly(o,x,y,d=450){const x0=o.x,y0=o.y;await tween(d,p=>{p=ease(p);put(o,x0+(x-x0)*p,y0+(y-y0)*p-Math.sin(p*Math.PI)*16)})}
+    let lastC=0;
+    function cam(y){const t=Date.now();if(t-lastC<800)return;if(y<scrollY+90||y>scrollY+innerHeight-150){lastC=t;scrollTo({top:Math.max(0,y-innerHeight*.35),behavior:'smooth'})}}
+    function ping(o){const c=mk('circle',{cx:o.x,cy:o.y,r:8,fill:'none',stroke:o.c,'stroke-width':2});c.style.transformBox='fill-box';c.style.transformOrigin='center';svg.append(c);c.animate([{transform:'scale(.4)',opacity:1},{transform:'scale(3.2)',opacity:0}],{duration:650}).onfinish=()=>c.remove()}
+
+    // menggambar garis/bentuk SVG sambil kursor menelusurinya
+    async function draw(o,n,d){svg.append(n);const L=n.getTotalLength();n.style.cssText=`stroke-dasharray:${L};stroke-dashoffset:${L};filter:drop-shadow(0 0 4px ${o.c})`;
+      const a=n.getPointAtLength(0);await fly(o,a.x,a.y,400);
+      await tween(d,p=>{p=ease(p);n.style.strokeDashoffset=L*(1-p);const q=n.getPointAtLength(L*p);put(o,q.x,q.y)});
+      return()=>{n.style.transition='opacity .7s';n.style.opacity=0;setTimeout(()=>n.remove(),800)}}
+    async function outline(o,e,d=650){const r=R(e),s=getComputedStyle(e);let n;
+      if(!parseFloat(s.borderTopWidth)&&parseFloat(s.borderLeftWidth))n=mk('line',{x1:r.x,y1:r.y,x2:r.x,y2:r.y+r.h,stroke:o.c,'stroke-width':2});
+      else{const rx=s.borderRadius.includes('%')?Math.min(r.w,r.h)/2:Math.min(parseFloat(s.borderRadius)||0,r.w/2,r.h/2);n=mk('rect',{x:r.x,y:r.y,width:r.w,height:r.h,rx,fill:'none',stroke:o.c,'stroke-width':1.5})}
+      if(o.i===0&&camOn)cam(r.y);return draw(o,n,d)}
+    async function box(o,e,d){const f=await outline(o,e,d);rm(e);f()}
+    async function lineDrag(o,e){const r=R(e);const f=await draw(o,mk('line',{x1:r.x,y1:r.y+1,x2:r.x+r.w,y2:r.y+1,stroke:o.c,'stroke-width':2}),900);rm(e);f()}
+    async function ringDraw(o,e){const r=R(e);const f=await draw(o,mk('circle',{cx:r.x+r.w/2,cy:r.y+r.h/2,r:e.offsetWidth/2,fill:'none',stroke:o.c,'stroke-width':1.5}),1500);rm(e);f()}
+    async function scan(o,e,d,k){const r=R(e);await fly(o,r.x,r.y,400);e.style.clipPath='inset(0 0 100% 0)';rm(e);
+      await tween(d,p=>{e.style.clipPath=`inset(0 0 ${(1-p)*100}% 0)`;put(o,r.x+r.w*(.5+.48*Math.sin(p*k)),r.y+r.h*p)});e.removeAttribute('style')}
+    async function pop(o,e,t=e){const r=R(t);await fly(o,r.x+r.w/2,r.y+r.h/2,320);ping(o);rm(e)}
+    async function popAll(o,l){for(const it of l){await pop(o,it,it.firstElementChild);await sleep(80)}}
+
+    // mengetik: teks asli disimpan di "hantu" tak terlihat agar tata letak tidak bergeser
+    async function type(o,w){if(!w.isConnected)return;const g=w.lastElementChild,t=g._t,n=w.firstChild,r=g.getClientRects()[0];if(!r)return;
+      if(o.i===0&&camOn)cam(r.top+scrollY);await fly(o,r.left+scrollX,r.top+scrollY+r.height/2,350);
+      await tween(Math.min(1600,t.trim().length*16+120),p=>{const k=Math.round(p*t.length);n.data=t.slice(0,k);g.firstChild.data=t.slice(k);const q=g.getClientRects()[0];if(q)put(o,q.left+scrollX,q.top+scrollY+q.height/2)});
+      n.data=t;w.replaceWith(n)}
+    async function run(o,root){for(const e of [root,...$('*',root)]){if(dead)return;
+      if(e.classList.contains('cc-w'))await type(o,e);
+      else if(e.classList.contains('cc-hb')&&vis(e))await box(o,e,e===root?800:400);
+      else if(e.classList.contains('cc-h'))await pop(o,e)}}
+
+    function prep(){const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&!n.parentElement.closest('script,style,svg,textarea')&&n.parentElement.getClientRects().length?1:2});
+      const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+      ns.forEach(n=>{const w=document.createElement('span'),g=document.createElement('span');w.className='cc-w';g.className='cc-g';g._t=n.data;g.textContent=n.data;n.replaceWith(w);w.append(n,g);n.data=''})}
+    function mark(root,self){const hs=e=>{const s=getComputedStyle(e);if(!e.textContent.trim())e.classList.add('cc-h');else if(s.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(s.borderTopWidth)||parseFloat(s.borderLeftWidth))e.classList.add('cc-hb')};
+      if(self)hs(root);
+      for(const e of $('*',root)){if((e.closest('svg')&&e.tagName!=='svg')||e.matches('.cc-w,.cc-g')||!vis(e)||e.parentElement.closest('.cc-h'))continue;hs(e)}}
+
+    async function stage(a,fs){const y=R(a).y;if(y<scrollY+20||y>scrollY+innerHeight*.45){scrollTo({top:Math.max(0,y-110),behavior:'smooth'});await sleep(500)}await Promise.all(fs.map((f,i)=>f(O[i])))}
+
+    async function hero(h){
+      const {logo,nav,cta,mbtn,badge,h1,p,btns,stats,orb,rg,glow,label,items}=h;
+      await stage(H,[o=>scan(o,grid,1800,26),o=>box(o,H,900),o=>run(o,logo),async o=>{await sleep(700);for(const e of [nav,cta,mbtn])if(vis(e))await run(o,e)}]);
+      await stage(badge,[async o=>{await run(o,badge);await run(o,btns)},o=>run(o,h1),async o=>{await sleep(400);await run(o,p)}]);
+      await stage(stats,[async o=>{await lineDrag(o,stats);await run(o,stats.children[0])},o=>run(o,stats.children[1]),o=>run(o,stats.children[2])]);
+      const pp=(o,k)=>popAll(o,items.filter((_,i)=>i%3===k));
+      await stage(orb,[async o=>{rm(glow);await ringDraw(o,rg);await pp(o,0)},async o=>{await scan(o,sun,1500,18);await run(o,label)},async o=>{await sleep(2100);await pp(o,1)},async o=>{await sleep(2100);await pp(o,2)}]);
+      await Promise.all(O.map(o=>fly(o,innerWidth+60,o.y-80,600)))}
+
+    async function buildSec(sec){
+      O.forEach((o,i)=>{put(o,scrollX+innerWidth*(.2+.2*i),scrollY-40);o.e.style.opacity=1});
+      const c=sec.tagName==='FOOTER'?sec:sec.firstElementChild,ts=[];
+      for(const k of c.children)k.matches('.grid')?ts.push(...k.children):ts.push(k);
+      const q=O.map(()=>[]);ts.forEach((t,i)=>q[i%4].push(t));
+      await Promise.all(q.map(async(l,i)=>{await sleep(i*150);if(i===0&&sec.classList.contains('cc-hbt'))await lineDrag(O[0],sec);for(const t of l)await run(O[i],t)}));
+      await Promise.all(O.map(o=>fly(o,o.x+innerWidth*.6,o.y-120,500)));O.forEach(o=>o.e.style.opacity=0)}
+
+    function finish(){if(dead)return;dead=true;removeEventListener('wheel',blk);removeEventListener('touchmove',blk);
+      $('.cc-w').forEach(w=>w.replaceWith(document.createTextNode(w.lastElementChild._t)));
+      $('.cc-h,.cc-hb,.cc-hbt,.cc-t').forEach(e=>e.classList.remove('cc-h','cc-hb','cc-hbt','cc-t'));
+      [grid,sun].forEach(e=>e&&e.removeAttribute('style'));
+      layer&&layer.remove();skipB&&skipB.remove();io&&io.disconnect();document.documentElement.classList.remove('cc-pre')}
+
+    async function init(){
+      history.scrollRestoration='manual';
+      await new Promise(r=>{if(document.readyState==='complete')r();else{addEventListener('load',r,{once:true});setTimeout(r,3000)}});
+      await document.fonts.ready;H=$('header')[0];
+      for(let i=0;i<30&&getComputedStyle(H).position!=='fixed';i++)await sleep(60);
+      scrollTo(0,0);prep();
+      const home=$('#home')[0],col=home.querySelector('.space-y-6'),[badge,h1,p,btns,stats]=col.children,
+        orb=home.querySelector('.orbit-container'),rg=orb.querySelector('.orbit-ring'),items=$('.orbit-item',rg),glow=orb.firstElementChild;
+      sun=orb.querySelector('.relative.group');const label=sun.lastElementChild;grid=$('body>div.fixed')[0];
+      const logo=H.querySelector('a'),cta=H.querySelector('a.sm\\:inline-flex'),mbtn=$('#mobile-menu-btn')[0],nav=H.querySelector('nav');
+      mark(H,true);mark(badge,true);mark(btns);
+      stats.classList.add('cc-hbt');rg.classList.add('cc-hb');items.forEach(e=>e.classList.add('cc-h'));glow.classList.add('cc-h');sun.classList.add('cc-h');label.classList.add('cc-hb');
+      grid.style.clipPath='inset(0 0 100% 0)';
+      const secs=$('section:not(#home),footer');secs.forEach(s=>{s.classList.add('cc-hbt');mark(s)});pending=secs.length;
+      layer=document.createElement('div');layer.id='cc-layer';svg=mk('svg',{});layer.append(svg);document.body.append(layer);layer.style.height=document.documentElement.scrollHeight+'px';
+      O=[['Arga','#00ff88'],['Mitra','#22d3ee'],['Dev','#f472b6'],['Bot','#fbbf24']].map(([n,c],i)=>{const e=document.createElement('div');e.className='cc-cur';
+        e.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="${c}" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg><b style="background:${c}">${n}</b>`;
+        layer.append(e);const o={e,c,i,x:0,y:0};put(o,innerWidth*(.15+.2*i),-50);return o});
+      skipB=document.createElement('button');skipB.className='cc-skip';skipB.textContent='Lewati animasi ›';skipB.onclick=finish;document.body.append(skipB);
+      addEventListener('wheel',blk,{passive:false});addEventListener('touchmove',blk,{passive:false});
+      document.documentElement.classList.remove('cc-pre');setTimeout(finish,90000);
+      await sleep(300);
+      await hero({logo,nav,cta,mbtn,badge,h1,p,btns,stats,orb,rg,glow,label,items});
+      camOn=false;removeEventListener('wheel',blk);removeEventListener('touchmove',blk);scrollTo({top:0,behavior:'smooth'});await sleep(700);
+      io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+        chain=chain.then(()=>buildSec(en.target)).then(()=>{if(--pending===0)finish()})}),{threshold:.1});
+      secs.forEach(s=>io.observe(s))}
+    init().catch(finish);
+    })();
     </script>
 </body>
 </html>
